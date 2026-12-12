@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>(function(){/* الرابط ده مقفول: بيفتح بس على الأجهزة اللي اتفتح عليها مرة بالرابط الخاص (فيه مفتاح). المفتاح نفسه مش في الكود — بصمته بس */
+var AH='1733bb0fd9c0c06a2f4f9bc5038f748a4ab87e2b77203a8a76926bef8aa15949';
+function sha(s){function r(n,x){return(x>>>n)|(x<<(32-n))}var K=[],H=[],i,j,w=[],b=unescape(encodeURIComponent(s)),l=b.length*8,p=2,a;for(i=0;K.length<64;p++){for(j=2;j*j<=p;j++)if(p%j===0)break;if(j*j>p){if(H.length<8)H.push((Math.pow(p,1/2)*4294967296)|0);K.push((Math.pow(p,1/3)*4294967296)|0)}}
+b+='\x80';while(b.length%64!==56)b+='\x00';for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<((3-i)%4)*8;w[w.length]=(l/4294967296)|0;w[w.length]=l;
+for(j=0;j<w.length;){var W=w.slice(j,j+=16),o=H.slice(0);for(i=0;i<64;i++){var e=H[4],c=H[0],t1,t2;if(i>=16){var w15=W[i-15],w2=W[i-2];W[i]=(W[i-16]+(r(7,w15)^r(18,w15)^(w15>>>3))+W[i-7]+(r(17,w2)^r(19,w2)^(w2>>>10)))|0}
+t1=H[7]+(r(6,e)^r(11,e)^r(25,e))+((e&H[5])^(~e&H[6]))+K[i]+W[i];t2=(r(2,c)^r(13,c)^r(22,c))+((c&H[1])^(c&H[2])^(H[1]&H[2]));H=[(t1+t2)|0].concat(H);H[4]=(H[4]+t1)|0;H.length=8}for(i=0;i<8;i++)H[i]=(H[i]+o[i])|0}
+var h='';for(i=0;i<8;i++)for(j=3;j+1;j--){a=(H[i]>>>(j*8))&255;h+=(a<16?'0':'')+a.toString(16)}return h}
+var m=/[?&#]k=([A-Za-z0-9]{10,60})/.exec(location.search+location.hash);try{if(m&&sha('qalam-acc:'+m[1])===AH){localStorage.setItem('qalam-acc',m[1]);var q=location.search.replace(/([?&])k=[A-Za-z0-9]+&?/,'$1').replace(/[?&]$/,''),hh=location.hash.replace(/[#&]k=[A-Za-z0-9]+/,'').replace(/^&/,'#').replace(/^#?$/,'');history.replaceState(null,'',location.pathname+q+hh)}}catch(e){}
+var ok=false;try{var s=localStorage.getItem('qalam-acc');ok=!!s&&sha('qalam-acc:'+s)===AH}catch(e){}
+if(!ok){try{window.stop()}catch(e){}var show=function(){document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قلم القاضي</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 60% 40%,#16305a,#0b1a33 60%,#060e1d);color:#f3e6c0;font:18px/1.9 system-ui;direction:rtl;text-align:center;padding:24px"><div><div style="font:700 48px serif;color:#e2c674">قلم القاضي</div><p>النسخة دي خاصة ومش متاحة للعامة.</p></div></body>'};show();document.addEventListener('DOMContentLoaded',show)}})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة صاحب التطبيق — قلم القاضي</title>
+<link rel="icon" href="icon.svg">
+<style>
+:root{--navy:#0b1f3a;--ink:#14223a;--gold:#b8923a;--gold2:#e2c674;--red:#9d1b31;--bg:#f4f6f9;--card:#fff;--rule:#dfe4ec;--mute:#5d6b80;--ok:#1f6b3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+header{background:linear-gradient(180deg,#0e2546,#0a1a33);color:#fff;border-bottom:3px solid var(--gold);padding:18px 20px;display:flex;align-items:center;gap:14px}
+header .sash{width:26px;height:40px;background:linear-gradient(90deg,#5a0c18,#c03349,#5a0c18);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);border-top:2px solid var(--gold2)}
+header h1{margin:0;font:700 26px/1.2 Amiri,serif;color:var(--gold2)}
+header small{display:block;color:#c8d2e4;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:19px}
+.card p.sub{margin:0 0 12px;color:var(--mute);font-size:14px}
+input,button,textarea{font:inherit}
+input[type=text],input[type=password],input[type=number],textarea{border:1px solid var(--rule);border-radius:10px;padding:9px 12px;background:#fff;color:inherit}
+button{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.danger{background:var(--red);color:#fff;border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{margin-top:10px;padding:8px 12px;border-radius:10px;background:#eef6f0;border:1px solid #9cc9aa;display:none}
+.msg.er{background:#fbeeee;border-color:#e0a5a5}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--navy);color:#f3e6c0;text-align:right;padding:9px 10px;font-weight:600}
+td{border-bottom:1px solid var(--rule);padding:9px 10px;vertical-align:middle}
+td code{direction:ltr;display:inline-block;font:700 14px monospace;letter-spacing:1px}
+.tw{overflow:auto;border:1px solid var(--rule);border-radius:12px}
+.sw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;white-space:nowrap}
+.sw input{width:20px;height:20px;accent-color:var(--navy)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.pill.on{background:#e6f2ea;color:var(--ok)}.pill.off{background:#f6e7e9;color:var(--red)}
+.global{border-color:#e7c9cf}
+.global.locked{background:#fbf0f1;border-color:var(--red)}
+.max{width:90px}
+@media(max-width:640px){#rows th:nth-child(5),#rows td:nth-child(5){display:none}#urows td:nth-child(3),#urows td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header><div class="sash" aria-hidden="true"></div><div><h1>قلم القاضي</h1><small>لوحة صاحب التطبيق: أكواد التفعيل والقفل. مافيهاش أي بيانات قضايا.</small></div></header>
+<main>
+<section class="card" id="login">
+<h2>دخول</h2>
+<p class="sub">اكتب مفتاح صاحب التطبيق. بيتحفظ على الجهاز ده بس، عشان ماتكتبوش كل مرة.</p>
+<div class="row"><input type="password" id="key" placeholder="OWN-…" autocomplete="off" style="flex:1;min-width:220px;direction:ltr"><button class="primary" id="go">ادخل</button></div>
+<div class="msg" id="lmsg"></div>
+</section>
+
+<div id="app" hidden>
+<section class="card global" id="gcard">
+<h2>قفل النسخة للكل</h2>
+<p class="sub">لو قفلت هنا، كل اللي معاهم الرابط هتطلعلهم رسالة القفل ومش هيقدروا يستخدموا التطبيق، لحد ما تفتحه تاني. بياناتهم مابتتمسحش.</p>
+<div class="row"><input type="text" id="gmsg" style="flex:1;min-width:240px" placeholder="الرسالة اللي هتظهر"><button id="gbtn"></button></div>
+<div id="excard" style="margin-top:14px;border-top:1px dashed var(--rule);padding-top:12px">
+<h3 style="margin:0 0 4px;font-size:17px">🔓 أجهزتك إنت (مستثناة من القفل)</h3>
+<p class="sub" style="margin:0 0 8px">الأجهزة دي بتفضل شغالة عادي حتى لو النسخة مقفولة على الكل. أي جهاز تفتح منه لوحة التحكم دي بيتضاف هنا لوحده.</p>
+<div id="exlist"></div><div class="msg" id="exmsg"></div></div>
+</section>
+
+<section class="card" id="fcard">
+<h2>مزايا بتفتحها إنت</h2>
+<p class="sub">المزايا دي مقفولة عند القضاة لحد ما تفتحها من هنا. التغيير بيوصلهم أول ما يفتحوا التطبيق وفيه نت.</p>
+<div class="row" style="justify-content:space-between;border:1px solid var(--rule);border-radius:12px;padding:10px 14px"><div><b>شاشة القاعة</b><br><small style="color:var(--mute)">رقم الرول على تلفزيون القاعة، والنداء بالصوت</small></div><label class="sw"><input type="checkbox" id="f-hall"> <span class="pill" id="f-hall-p"></span></label></div>
+<div class="msg" id="fmsg"></div>
+</section>
+
+<section class="card" id="adcard">
+<h2>📣 الإعلانات</h2>
+<p class="sub">أي إعلان تنزّله هنا بيظهر للقضاة جوه التطبيق أول ما يفتحوه وفيه نت. الإعلان نص بس، ومعاه صورة صغيرة ورابط لو حبيت. التطبيق ما بيبعتش أي حاجة عن القاضي لما يشوف الإعلان.</p>
+<div id="adlist"></div>
+<details id="adform-d" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">➕ إعلان جديد</summary>
+<div class="adf" style="display:grid;gap:8px;margin-top:10px">
+<input type="hidden" id="ad-id">
+<label>العنوان <input type="text" id="ad-t" maxlength="80" style="width:100%"></label>
+<label>النص <textarea id="ad-b" maxlength="600" rows="4" style="width:100%"></textarea></label>
+<div class="row" style="gap:8px;flex-wrap:wrap"><label style="flex:2;min-width:200px">رابط (اختياري، لازم يبدأ بـ https://) <input type="url" id="ad-l" maxlength="300" dir="ltr" style="width:100%"></label><label style="flex:1;min-width:120px">كلمة الزرار <input type="text" id="ad-k" maxlength="30" placeholder="اعرف أكتر" style="width:100%"></label></div>
+<label>صورة (اختياري، صغيرة) <input type="file" id="ad-i" accept="image/png,image/jpeg,image/webp"></label><div id="ad-iv"></div>
+<div class="row" style="gap:8px;flex-wrap:wrap">
+<label>الشكل <select id="ad-s"><option value="banner">شريط فوق</option><option value="popup">نافذة في النص</option></select></label>
+<label>بيظهر <select id="ad-e"><option value="once">مرة واحدة لكل جهاز</option><option value="daily">مرة كل يوم</option><option value="open">كل مرة التطبيق يتفتح</option></select></label>
+<label>من <input type="date" id="ad-f"></label><label>لحد <input type="date" id="ad-u"></label>
+</div>
+<div class="row" style="gap:8px"><button type="button" class="primary" id="ad-save">💾 احفظ ونزّل الإعلان</button><button type="button" id="ad-clear">تفريغ</button></div>
+</div></details>
+<div class="msg" id="admsg"></div>
+</section>
+
+<section class="card">
+<h2>كود جديد</h2>
+<p class="sub">كل كود لصاحب واحد. بيفتح الذكاء الاصطناعي عنده، وتقدر تقفله لوحده في أي وقت.</p>
+<div class="row"><input type="text" id="nlabel" placeholder="اسم صاحبك (اختياري)" style="flex:1;min-width:180px"><label class="row" style="gap:6px">حد الشهر <input type="number" id="nmax" class="max" value="200" min="0" max="5000"></label><button class="primary" id="nbtn">اعمل كود</button></div>
+<div class="msg" id="nmsg"></div>
+</section>
+
+<section class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>القضاة المسجلين <span id="ucount" class="pill on"></span></h2></div>
+<p class="sub">كل قاضي فتح التطبيق وكتب اسمه ودرجته. تقدر تقفل التطبيق عند أي واحد فيهم لوحده.</p>
+<p class="sub" id="ulive" aria-live="polite"></p><div class="tw"><table><thead><tr><th>الاسم</th><th>الدرجة</th><th>دلوقتي</th><th>آخر دخول</th><th>آخر ظهور</th><th>كود الذكاء الاصطناعي</th><th>اتسجل</th><th>التطبيق</th></tr></thead><tbody id="urows"></tbody></table></div>
+<div class="msg" id="umsg"></div>
+</section>
+
+<section class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>الأكواد</h2><button id="refresh">حدّث</button></div>
+<div class="tw"><table><thead><tr><th>صاحبه</th><th>الكود</th><th>الذكاء الاصطناعي</th><th>التطبيق</th><th>الاستخدام الشهر ده</th><th>حد الشهر</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="msg" id="tmsg"></div>
+</section>
+<section class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>غرفة المداولة</h2><button id="prefresh">حدّث</button></div>
+<p class="sub">آخر الرسايل في كل الغرف. لو فيه رسالة مش مناسبة تقدر تخفيها، فتختفي عند الكل.</p>
+<div class="tw"><table><thead><tr><th>الغرفة</th><th>مين</th><th>الرسالة</th><th>إمتى</th><th></th></tr></thead><tbody id="prows"></tbody></table></div>
+<div class="msg" id="pmsg"></div>
+</section>
+<div class="row"><button id="logout">اخرج وامسح المفتاح من الجهاز ده</button></div>
+</div>
+<footer style="text-align:center;color:var(--mute);font-size:12.5px;line-height:1.8;padding:10px 0 30px">قلم القاضي — الإصدار ١٫٠<br><b style="font:700 18px Amiri,serif;color:#8a6a1f">القاضي/ محمد العربي</b> — رئيس محكمة من الفئة (أ) — دفعة ٢٠٠٨<br>© ٢٠٢٦ جميع حقوق الملكية الفكرية محفوظة للمؤلف</footer>
+</main>
+<script>
+(()=>{
+const EP='https://gftztqlzbfnrjmypbkbn.supabase.co/functions/v1/qalam-admin';
+const $=s=>document.querySelector(s);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AN=n=>Number(n||0).toLocaleString('ar-EG');
+let KEY='';try{const o=localStorage.getItem('qalam-owner');if(o){sessionStorage.removeItem('qalam-owner')}KEY=sessionStorage.getItem('qalam-owner')||''}catch(e){}
+let state=null;
+function flash(id,t,er){const m=$(id);m.textContent=t;m.className='msg'+(er?' er':'');m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',6000)}
+async function call(body){const r=await fetch(EP,{method:'POST',headers:{'content-type':'application/json','x-owner':KEY},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}if(r.status===403)throw{denied:1};if(r.status===429)throw{msg:'محاولات كتير غلط، استنى ١٠ دقايق.'};if(!r.ok)throw{msg:'حصل خطأ، جرّب تاني.'};return j}
+setInterval(()=>{if(state&&document.visibilityState==='visible'&&!$('#app').hidden)call({action:'list'}).then(r=>{state=r;drawUsers()}).catch(()=>{})},30000);
+async function load(){try{state=await call({action:'list'});$('#login').hidden=true;$('#app').hidden=false;draw()}catch(e){if(e.denied){$('#login').hidden=false;$('#app').hidden=true;flash('#lmsg','المفتاح مش صح.',1);try{sessionStorage.removeItem('qalam-owner')}catch(x){}KEY=''}else flash('#lmsg',e.msg||'مفيش اتصال بالإنترنت.',1)}}
+const DT=d=>{if(!d)return '—';const t=new Date(d);return t.toLocaleDateString('ar-EG',{day:'numeric',month:'short'})+' '+t.toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})};
+/* حالة كل واحد: داخل دلوقتي / فاتح بس سايب التطبيق / مش داخل / سجّل خروج */
+const AGO=d=>{if(!d)return '';const m=Math.round((Date.now()-new Date(d))/60000);return m<1?'من ثواني':m<60?'من '+AN(m)+' دقيقة':m<1440?'من '+AN(Math.round(m/60))+' ساعة':'من '+AN(Math.round(m/1440))+' يوم'};
+function live(u){const now=Date.now(),p=u.last_ping?now-new Date(u.last_ping):1e12,s=u.state_at?now-new Date(u.state_at):1e12;
+ if(u.state==='out')return {r:3,h:`<span class="pill" style="background:#eef0f4;color:#3b4658">🚪 سجّل خروج</span><br><small>${AGO(u.state_at)}</small>`};
+ if(u.state==='in'&&p<150000)return {r:0,h:`<span class="pill on">🟢 داخل دلوقتي</span>`};
+ if(u.state==='away'&&s<1800000)return {r:1,h:`<span class="pill" style="background:#fff4dc;color:#6b4800">🟡 فاتحه بس مش قدامه</span><br><small>${AGO(u.state_at)}</small>`};
+ return {r:2,h:`<span class="pill" style="background:#f2f3f6;color:#5d6b80">⚪ مش داخل</span>`}}
+function drawUsers(){const U=(state.users||[]).map(u=>Object.assign(u,{_l:live(u)})).sort((a,b)=>a._l.r-b._l.r||String(b.last_seen||'').localeCompare(String(a.last_seen||'')));$('#ucount').textContent=AN(U.length);
+ const on=U.filter(u=>u._l.r===0).length;$('#ulive').textContent=(on?'🟢 داخلين دلوقتي: '+AN(on):'محدش داخل دلوقتي')+' — الحالة بتتحدّث لوحدها كل ٣٠ ثانية.';
+ $('#urows').innerHTML=U.length?U.map(u=>`<tr data-d="${esc(u.device_id)}"><td><b>${esc(u.name)}</b></td><td>${esc(u.rank)}</td><td>${u._l.h}</td><td>${DT(u.last_open||u.last_seen)}</td><td>${DT(u.last_ping||u.last_seen)}</td><td>${u.code?'<code>'+esc(u.code)+'</code>':'—'}</td><td>${DT(u.created_at)}</td>
+ <td><label class="sw"><input type="checkbox" class="ul" ${u.locked?'':'checked'}> <span class="pill ${u.locked?'off':'on'}">${u.locked?'مقفول':'شغال'}</span></label></td></tr>`).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--mute);padding:22px">لسه محدش سجّل. أول ما حد يفتح الرابط ويكتب اسمه هيظهر هنا.</td></tr>'}
+/* أجهزة صاحب التطبيق: الجهاز اللي بيفتح اللوحة دي بيتضاف تلقائي للأجهزة المستثناة من القفل */
+function myDev(){let d=null;try{d=localStorage.getItem('qalam-dev');if(!d){d=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);localStorage.setItem('qalam-dev',d)}}catch(e){}return d}
+function devLabel(){const u=navigator.userAgent||'';const t=/iPad|Tablet/i.test(u)||(/Android/i.test(u)&&!/Mobile/i.test(u))?'تابلت':/iPhone|Android.*Mobile/i.test(u)?'موبايل':'لابتوب / كمبيوتر';const o=/Windows/i.test(u)?'ويندوز':/Android/i.test(u)?'أندرويد':/iPhone|iPad|iOS/i.test(u)?'آيفون/آيباد':/Mac/i.test(u)?'ماك':'';return (t+(o?' '+o:'')).slice(0,40)}
+let exTried=false;
+async function ensureExempt(){const d=myDev();if(!d||exTried)return;exTried=true;const ex=state.exempt||{};if(ex[d])return;try{const r=await call({action:'exempt',device:d,on:true,label:devLabel()});state.exempt=r.exempt||{};drawExempt();flash('#exmsg','✓ الجهاز ده اتضاف لأجهزتك. التطبيق هيفضل شغال عليه حتى لو قفلت النسخة على الكل.')}catch(e){flash('#exmsg',e.msg||'ما قدرتش أضيف الجهاز ده.',1)}}
+function drawExempt(){const ex=state.exempt||{},me=myDev(),K=Object.keys(ex);$('#exlist').innerHTML=K.length?K.map(d=>`<div class="row" data-x="${esc(d)}" style="justify-content:space-between;border:1px solid var(--rule);border-radius:12px;padding:8px 12px;margin:0 0 6px"><div><b>${esc(ex[d].label||'جهاز')}</b>${d===me?' <span class="pill on">الجهاز ده</span>':''}<br><small style="color:var(--mute)">اتضاف ${DT(ex[d].at)}</small></div><button class="xrm" style="min-height:36px">شيله</button></div>`).join(''):'<p class="sub">لسه مفيش أجهزة.</p>'}
+$('#exlist').addEventListener('click',async e=>{const b=e.target.closest('.xrm');if(!b)return;const d=b.closest('[data-x]').dataset.x;if(!confirm('تشيل الجهاز ده من أجهزتك؟ لو النسخة مقفولة، هيتقفل عليه هو كمان.'))return;try{const r=await call({action:'exempt',device:d,on:false});state.exempt=r.exempt||{};drawExempt();flash('#exmsg','اتشال الجهاز.')}catch(x){flash('#exmsg',x.msg||'حصل خطأ.',1)}});
+function drawFeat(){const on=!!(state.features||{}).hall;$('#f-hall').checked=on;const p=$('#f-hall-p');p.textContent=on?'مفتوحة':'مقفولة';p.className='pill '+(on?'on':'off')}
+$('#f-hall').addEventListener('change',async e=>{const on=e.target.checked;try{await call({action:'feature',name:'hall',on});await load();flash('#fmsg',on?'اتفتحت شاشة القاعة عند كل القضاة.':'اتقفلت شاشة القاعة عند كل القضاة.')}catch(x){flash('#fmsg',x.msg||'حصل خطأ.',1);e.target.checked=!on}});
+function draw(){drawUsers();loadPosts();drawFeat();drawExempt();ensureExempt();const g=state.global_lock;$('#gcard').classList.toggle('locked',g);$('#gmsg').value=state.lock_msg||'';
+ $('#gbtn').textContent=g?'افتح النسخة للكل':'اقفل النسخة للكل';$('#gbtn').className=g?'primary':'danger';
+ const R=state.codes||[];
+ $('#rows').innerHTML=R.length?R.map(c=>`<tr data-c="${esc(c.code)}">
+  <td><input type="text" class="lb" value="${esc(c.label)}" style="width:100%;min-width:110px" aria-label="اسم صاحب الكود"></td>
+  <td><code>${esc(c.code)}</code> <button class="cp" style="min-height:32px;padding:2px 10px">انسخ</button></td>
+  <td><label class="sw"><input type="checkbox" class="ai" ${c.active?'checked':''}> <span class="pill ${c.active?'on':'off'}">${c.active?'شغال':'مقفول'}</span></label></td>
+  <td><label class="sw"><input type="checkbox" class="ap" ${c.app_locked?'':'checked'}> <span class="pill ${c.app_locked?'off':'on'}">${c.app_locked?'مقفول':'شغال'}</span></label></td>
+  <td>${AN(c.used)} من ${AN(c.max_calls)}</td>
+  <td><input type="number" class="mx max" value="${+c.max_calls}" min="0" max="5000" aria-label="حد الشهر"></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--mute);padding:22px">لسه مفيش أكواد. اعمل أول كود من فوق.</td></tr>'}
+async function loadPosts(){try{const r=await call({action:'posts'});const P=r.posts||[];$('#prows').innerHTML=P.length?P.map(p=>`<tr data-p="${p.id}"><td>${({civ:'مدني',fam:'أسرة',exu:'تنفيذ ومستعجل',crim:'جنائي',lab:'عمالي'})[p.room]||p.room}</td><td><b>${esc(p.name)}</b><br><small>${esc(p.rank)}</small></td><td style="white-space:pre-wrap;max-width:420px">${esc(p.body)}</td><td>${DT(p.created_at)}</td><td>${p.hidden?'<span class="pill off">مخفية</span> <button class="ph" data-h="0">رجّعها</button>':'<button class="ph danger" data-h="1">اخفيها</button>'}</td></tr>`).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--mute);padding:22px">لسه مفيش رسايل.</td></tr>'}catch(e){flash('#pmsg',e.msg||'حصل خطأ.',1)}}
+$('#prows').addEventListener('click',async e=>{const b=e.target.closest('.ph');if(!b)return;const id=+b.closest('tr').dataset.p;try{await call({action:'hidepost',id,hidden:b.dataset.h==='1'});flash('#pmsg',b.dataset.h==='1'?'اتخفت الرسالة.':'رجعت الرسالة.');loadPosts()}catch(x){flash('#pmsg',x.msg||'حصل خطأ.',1)}});
+$('#prefresh').onclick=loadPosts;
+async function upd(code,f,okmsg){try{await call(Object.assign({action:'update',code},f));flash('#tmsg',okmsg);await load()}catch(e){flash('#tmsg',e.msg||'المفتاح مش صح.',1)}}
+$('#go').onclick=()=>{KEY=$('#key').value.trim();if(!KEY)return;try{sessionStorage.setItem('qalam-owner',KEY)}catch(e){}load()};
+$('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+$('#refresh').onclick=load;
+$('#logout').onclick=()=>{try{sessionStorage.removeItem('qalam-owner')}catch(e){}KEY='';$('#app').hidden=true;$('#login').hidden=false;$('#key').value=''};
+$('#gbtn').onclick=async()=>{const lock=!state.global_lock;if(lock&&!confirm('متأكد إنك عايز تقفل التطبيق عند كل اللي معاهم الرابط؟'))return;try{await call({action:'global',lock,msg:$('#gmsg').value});await load();flash('#tmsg',lock?'اتقفلت النسخة للكل. هتظهر الرسالة عندهم أول ما يفتحوا وفيه نت.':'اتفتحت النسخة للكل.')}catch(e){flash('#tmsg',e.msg||'حصل خطأ.',1)}};
+$('#nbtn').onclick=async()=>{try{const r=await call({action:'create',label:$('#nlabel').value,max_calls:+$('#nmax').value||200});$('#nlabel').value='';await load();flash('#nmsg','✓ الكود الجديد: '+r.code+' — ابعته لصاحبك.')}catch(e){flash('#nmsg',e.msg||'حصل خطأ.',1)}};
+$('#rows').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const code=tr.dataset.c;
+ if(e.target.classList.contains('ai'))upd(code,{active:e.target.checked},e.target.checked?'اتفتح الذكاء الاصطناعي للكود ده.':'اتقفل الذكاء الاصطناعي للكود ده.');
+ if(e.target.classList.contains('ap'))upd(code,{app_locked:!e.target.checked},e.target.checked?'اتفتح التطبيق لصاحب الكود ده.':'اتقفل التطبيق لصاحب الكود ده. هتظهر الرسالة عنده أول ما يفتح وفيه نت.');
+ if(e.target.classList.contains('mx'))upd(code,{max_calls:+e.target.value||0},'اتغيّر حد الشهر.');
+ if(e.target.classList.contains('lb'))upd(code,{label:e.target.value},'اتحفظ الاسم.')});
+$('#urows').addEventListener('change',async e=>{if(!e.target.classList.contains('ul'))return;const d=e.target.closest('tr').dataset.d;const locked=!e.target.checked;
+ try{await call({action:'user',device:d,locked});await load();flash('#umsg',locked?'اتقفل التطبيق عند القاضي ده. هتظهر الرسالة عنده أول ما يفتح وفيه نت.':'اتفتح التطبيق عند القاضي ده.')}catch(x){flash('#umsg',x.msg||'حصل خطأ.',1)}});
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const c=b.closest('tr').dataset.c;navigator.clipboard?.writeText(c).then(()=>flash('#tmsg','اتنسخ: '+c),()=>flash('#tmsg',c))});
+if(KEY)load();
+/* ===== الإعلانات ===== */
+let ADS=[],IMG='';
+const adPreview=()=>{const v=$('#ad-iv');v.innerHTML='';if(IMG){const im=document.createElement('img');im.src=IMG;im.alt='';im.style.cssText='max-height:90px;border-radius:8px;margin-top:4px';const x=document.createElement('button');x.type='button';x.textContent='شيل الصورة';x.onclick=()=>{IMG='';adPreview()};v.append(im,document.createElement('br'),x)}};
+function adDraw(){const L=$('#adlist');L.innerHTML='';if(!ADS.length){L.innerHTML='<p class="sub">مفيش إعلانات لسه.</p>';return}
+ ADS.forEach(a=>{const d=document.createElement('div');d.style.cssText='border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin-bottom:8px';
+  const now=new Date().toISOString().slice(0,10);const live=a.active&&(!a.from||a.from<=now)&&(!a.to||a.to>=now);
+  d.innerHTML='<div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b class="t"></b> <span class="pill"></span><br><small class="m" style="color:var(--mute)"></small></div><div class="row" style="gap:6px"><label class="sw"><input type="checkbox" class="on"> شغّال</label><button type="button" class="ed">تعديل</button><button type="button" class="rm">حذف</button></div></div>';
+  d.querySelector('.t').textContent=a.title;d.querySelector('.pill').textContent=live?'ظاهر دلوقتي':'مش ظاهر';
+  d.querySelector('.m').textContent=(a.style==='popup'?'نافذة':'شريط')+' · '+({once:'مرة لكل جهاز',daily:'مرة كل يوم',open:'كل فتحة'}[a.every]||'')+(a.from?' · من '+a.from:'')+(a.to?' · لحد '+a.to:'');
+  d.querySelector('.on').checked=!!a.active;
+  d.querySelector('.on').onchange=async e=>{a.active=e.target.checked;await adSave(ADS,a.active?'اتشغّل الإعلان.':'اتوقف الإعلان.')};
+  d.querySelector('.rm').onclick=async()=>{if(!confirm('تحذف الإعلان ده؟'))return;await adSave(ADS.filter(x=>x.id!==a.id),'اتحذف.')};
+  d.querySelector('.ed').onclick=()=>{$('#ad-id').value=a.id;$('#ad-t').value=a.title;$('#ad-b').value=a.body||'';$('#ad-l').value=a.link||'';$('#ad-k').value=a.btn||'';$('#ad-s').value=a.style||'banner';$('#ad-e').value=a.every||'once';$('#ad-f').value=a.from||'';$('#ad-u').value=a.to||'';IMG=a.img||'';adPreview();$('#adform-d').open=true;$('#ad-t').focus()};
+  L.append(d)})}
+async function adLoad(){try{const r=await call({action:'ads_list'});ADS=r.ads||[];adDraw()}catch(e){}}
+async function adSave(list,ok){try{const r=await call({action:'ads_save',ads:list});ADS=r.ads||list;adDraw();flash('#admsg',ok||'اتحفظ.')}catch(e){flash('#admsg',e.msg||'ماتحفظش.',1);adLoad()}}
+$('#ad-i').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image();const u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.82,d=c.toDataURL('image/jpeg',q);while(d.length>150000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(u);if(d.length>150000){flash('#admsg','الصورة كبيرة، اختار أصغر.',1);return}IMG=d;adPreview()};im.src=u});
+$('#ad-clear').onclick=()=>{['#ad-id','#ad-t','#ad-b','#ad-l','#ad-k','#ad-f','#ad-u'].forEach(s=>$(s).value='');IMG='';adPreview()};
+$('#ad-save').onclick=async()=>{const t=$('#ad-t').value.trim(),l=$('#ad-l').value.trim();if(!t){flash('#admsg','اكتب عنوان للإعلان.',1);return}if(l&&!/^https:\/\/[^\s]+$/i.test(l)){flash('#admsg','الرابط لازم يبدأ بـ https://',1);return}
+ const id=$('#ad-id').value||('a'+Date.now().toString(36));const a={id,title:t,body:$('#ad-b').value.trim(),link:l,btn:$('#ad-k').value.trim(),img:IMG,style:$('#ad-s').value,every:$('#ad-e').value,from:$('#ad-f').value,to:$('#ad-u').value,active:true,v:Date.now()};
+ const list=ADS.filter(x=>x.id!==id);list.unshift(a);await adSave(list,'✓ الإعلان اتنزّل، وهيظهر للقضاة أول ما يفتحوا التطبيق.');$('#ad-clear').click();$('#adform-d').open=false};
+const _load=load;load=async function(){await _load();if(!$('#app').hidden)adLoad()};
+if(KEY)adLoad();
+})();
+</script>
+</body>
+</html>
