@@ -130,7 +130,7 @@ td code{direction:ltr;display:inline-block;font:700 14px monospace;letter-spacin
 <section class="card">
 <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>القضاة المسجلين <span id="ucount" class="pill on"></span></h2></div>
 <p class="sub">كل قاضي فتح التطبيق وكتب اسمه ودرجته. تقدر تقفل التطبيق عند أي واحد فيهم لوحده.</p><p class="sub">المحكمة والتخصص بيتقفلوا بعد أول اختيار، ومعاهم IP الجهاز وتاريخ الاختيار. ولو مسح بيانات المتصفح أو فتح من جهاز تاني بنفس اسمه أو كوده، بياخد نفس تخصصه تلقائي. لو قاضي طلب يغيّرهم دوس «🔓 افتح التغيير» قدام اسمه: أول ما يفتح التطبيق وفيه نت هيختار من جديد مرة واحدة، وبعدها يتقفل تاني. وكمان بيتفتحوا لوحدهم لكل القضاة مع بداية كل عام قضائي (بعد ٣٠ سبتمبر).</p>
-<p class="sub" id="ulive" aria-live="polite"></p><div class="tw"><table><thead><tr><th>الاسم</th><th>الدرجة</th><th>دلوقتي</th><th>آخر دخول</th><th>آخر ظهور</th><th>كود الذكاء الاصطناعي</th><th>اتسجل</th><th>المحكمة والتخصص</th><th>التطبيق</th><th>فحص</th></tr></thead><tbody id="urows"></tbody></table></div>
+<p class="sub" id="ulive" aria-live="polite"></p><div class="tw"><table><thead><tr><th>الاسم</th><th>الدرجة</th><th>دلوقتي</th><th>آخر دخول</th><th>آخر ظهور</th><th>نقاط الذكاء الاصطناعي</th><th>اتسجل</th><th>المحكمة والتخصص</th><th>التطبيق</th><th>فحص</th></tr></thead><tbody id="urows"></tbody></table></div>
 <div class="msg" id="umsg"></div>
 </section>
 
@@ -231,9 +231,13 @@ async function loadUsage(){const box=$('#u-kg');box.innerHTML='<p class="sub">ب
  }catch(e){box.innerHTML='<p class="sub" style="color:var(--red)">ما قدرتش أجيب العدّادات: '+esc(e.msg||'حصل خطأ')+'</p>'}}
 $('#u-open').addEventListener('click',()=>{const b=$('#u-box');b.hidden=!b.hidden;if(!b.hidden)loadUsage()});
 $('#u-ref').addEventListener('click',loadUsage);
+/* نقاط الذكاء لكل عضو: الباقي من الإجمالي (من كوده) */
+function ptsCell(u){if(!u.code)return '<span style="color:var(--mute)">بتتعمل أول ما يفتح</span>';const c=(state.codes||[]).find(x=>x.code===u.code);if(!c)return '<code>'+esc(u.code)+'</code>';
+ const tot=+c.max_calls||0,used=+c.used||0,left=Math.max(0,tot-used),pct=tot?left/tot:0,col=!c.active||c.app_locked?'var(--mute)':pct<=.1?'var(--red)':pct<=.3?'#b8892c':'var(--ok)';
+ return `<div style="white-space:nowrap"><b style="font-size:1.15em;color:${col}">${AN(left)}</b> <small>باقي من ${AN(tot)}</small>${used?`<br><small style="color:var(--mute)">استخدم ${AN(used)}</small>`:''}${!c.active?'<br><small style="color:var(--red)">الكود موقوف</small>':''}</div><small style="color:var(--mute)"><code style="font-size:11px">${esc(u.code)}</code></small>`}
 function drawUsers(){const U=(state.users||[]).map(u=>Object.assign(u,{_l:live(u)})).sort((a,b)=>a._l.r-b._l.r||String(b.last_seen||'').localeCompare(String(a.last_seen||'')));$('#ucount').textContent=AN(U.length);
  const on=U.filter(u=>u._l.r===0).length;$('#ulive').textContent=(on?'🟢 داخلين دلوقتي: '+AN(on):'محدش داخل دلوقتي')+' — الحالة بتتحدّث لوحدها كل ٣٠ ثانية.';
- $('#urows').innerHTML=U.length?U.map(u=>`<tr data-d="${esc(u.device_id)}"><td><b>${esc(u.name)}</b></td><td>${esc(u.rank)}</td><td>${u._l.h}</td><td>${DT(u.last_open||u.last_seen)}</td><td>${DT(u.last_ping||u.last_seen)}</td><td>${u.code?'<code>'+esc(u.code)+'</code>':'—'}</td><td>${DT(u.created_at)}</td>
+ $('#urows').innerHTML=U.length?U.map(u=>`<tr data-d="${esc(u.device_id)}"><td><b>${esc(u.name)}</b></td><td>${esc(u.rank)}</td><td>${u._l.h}</td><td>${DT(u.last_open||u.last_seen)}</td><td>${DT(u.last_ping||u.last_seen)}</td><td>${ptsCell(u)}</td><td>${DT(u.created_at)}</td>
  <td>${courtCell(u)}</td>
  <td><label class="sw"><input type="checkbox" class="ul" ${u.locked?'':'checked'}> <span class="pill ${u.locked?'off':'on'}">${u.locked?'مقفول':'شغال'}</span></label></td><td>${dgBtn(u)}</td></tr>${OPEN_DG.has(u.device_id)?dgRow(u):''}`).join(''):'<tr><td colspan="10" style="text-align:center;color:var(--mute);padding:22px">لسه محدش سجّل. أول ما حد يفتح الرابط ويكتب اسمه هيظهر هنا.</td></tr>'}
 /* أجهزة صاحب التطبيق: الجهاز اللي بيفتح اللوحة دي بيتضاف تلقائي للأجهزة المستثناة من القفل */
