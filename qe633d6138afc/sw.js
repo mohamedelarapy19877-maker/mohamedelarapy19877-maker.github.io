@@ -1,5 +1,5 @@
 // قلم القاضي — يشتغل من غير نت، ويجيب آخر نسخة لما يكون فيه نت
-const V='qalam-16c1d7110d';const FILES=['./','index.html','manifest.json','icon.svg'];
+const V='qalam-b488c06028';const FILES=['./','index.html','manifest.json','icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('qalam-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
