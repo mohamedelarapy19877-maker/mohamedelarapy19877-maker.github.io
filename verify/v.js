@@ -1,5 +1,6 @@
 (()=>{'use strict';
 const EP='https://gftztqlzbfnrjmypbkbn.supabase.co/functions/v1/qalam-seal';
+const EPC='https://gftztqlzbfnrjmypbkbn.supabase.co/functions/v1/qalam-copy';
 const PUB={kty:'EC',crv:'P-256',x:'LJ69wpZetV2fjD5YgHJaTpwemJxFBeoL3dYg9_c1Dy0',y:'zFMCG9v9Ts1t7kN0hiyjsasQrAXwhYdfJMa3mzRjlto',ext:true};
 const $=q=>document.querySelector(q);const res=$('#res');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,6 +17,7 @@ function parse(bytes){let s;try{s=new TextDecoder('utf-8',{fatal:false}).decode(
  if(a[0]==='QZ2'&&a.length>=10)return {serial:a[1],ver:+a[2],final_at:a[3],text_h:a[4],judge:a[5],court:a[6],sig:a[7],mant:a.slice(9).join('\n')};
  if(a[0]!=='QZ1'||a.length<9)return null;return {serial:a[1],ver:+a[2],final_at:a[3],text_h:a[4],judge:a[5],court:a[6],sig:a[7],mant:a.slice(8).join('\n')}}
 async function call(body){const c=new AbortController();const t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(EP,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c.signal});return await r.json()}catch(e){return {ok:false,code:'net'}}finally{clearTimeout(t)}}
+async function copies(r,serial){try{if(!(r&&r.ok&&r.found))return;const c=new AbortController();const tm=setTimeout(()=>c.abort(),8000);const x=await (await fetch(EPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'count',serial}),signal:c.signal})).json();clearTimeout(tm);if(x&&x.ok&&x.found)r.seal.copies=x.copies}catch(e){}}
 const box=(cls,h,body)=>`<div class="card ${cls}"><h2>${h}</h2>${body}</div>`;
 function card(p,r,fromQr){const on=r&&r.ok;const s=on&&r.found?r.seal:null;const lt=on&&r.latest;
  let cls='',h='✓ حكم أصلي — الختم سليم',note='التوقيع الرقمي سليم: هذا الكود صادر فعلاً من تطبيق «قلم القاضي»، والمنطوق المعروض هو الذي خُتم بنصه. قارنه بالورقة التي بيدك؛ فإن وُجد أي اختلاف فالورقة مُغيَّرة.';
@@ -28,15 +30,16 @@ function card(p,r,fromQr){const on=r&&r.ok;const s=on&&r.found?r.seal:null;const
  if(s&&s.text_h&&p.text_h&&s.text_h!==p.text_h){cls='bad';h='✗ بيانات الكود لا تطابق السجل';note='الرقم مسجَّل لنص آخر. الورقة غير أصلية.'}
  const court=p.court||(s&&s.court)||'',judge=p.judge||(s&&s.judge)||'',dt=String(p.final_at||(s&&s.final_at)||'').slice(0,10);
  return box(cls,h,`<p>${note}</p>${fromQr&&p.mant?`<div><b>المنطوق الأصلي (من الكود):</b><div class="mt">${esc(p.mant)}</div></div>`:''}
- <dl>${court?`<dt>المحكمة والدائرة</dt><dd>${esc(court)}</dd>`:''}${judge?`<dt>صادر من</dt><dd>${esc(judge)}</dd>`:''}${dt?`<dt>تاريخ الاعتماد</dt><dd>${AN(dt)}</dd>`:''}<dt>الرقم المسلسل</dt><dd dir="ltr" style="text-align:end">${esc(p.serial||(s&&s.serial)||'')}</dd>${(p.ver||(s&&s.ver))?`<dt>النسخة</dt><dd>${AN(p.ver||s.ver)}</dd>`:''}${s&&s.need&&s.need.length?`<dt>اعتماد الدائرة</dt><dd>${[s.by_role,...s.need].map(x=>(RL[x]||x)+((s.ap||{})[x]?' ✓':' ⏳')).join('، ')}</dd>`:''}</dl>`)}
+ <dl>${court?`<dt>المحكمة والدائرة</dt><dd>${esc(court)}</dd>`:''}${judge?`<dt>صادر من</dt><dd>${esc(judge)}</dd>`:''}${dt?`<dt>تاريخ الاعتماد</dt><dd>${AN(dt)}</dd>`:''}<dt>الرقم المسلسل</dt><dd dir="ltr" style="text-align:end">${esc(p.serial||(s&&s.serial)||'')}</dd>${(p.ver||(s&&s.ver))?`<dt>النسخة</dt><dd>${AN(p.ver||s.ver)}</dd>`:''}${s&&s.copies?`<dt>عدد النسخ المطبوعة</dt><dd>${AN(s.copies)}</dd>`:''}${s&&s.need&&s.need.length?`<dt>اعتماد الدائرة</dt><dd>${[s.by_role,...s.need].map(x=>(RL[x]||x)+((s.ap||{})[x]?' ✓':' ⏳')).join('، ')}</dd>`:''}</dl>`)}
 async function check(bytes){const p=parse(bytes);if(!p){res.innerHTML=box('bad','✗ هذا ليس خاتم «قلم القاضي»','<p>هذا الكود غير صادر من التطبيق. فإن كُتب بجواره أنه خاتم قلم القاضي، فالورقة غير أصلية.</p>');return}
  p.mant_h=await sha(p.mant);if(!(await sigOk(p))){res.innerHTML=box('bad','✗ الختم مزوَّر',`<p>الكود يحمل الرقم <b dir="ltr">${esc(p.serial)}</b> لكن التوقيع الرقمي غير سليم، أي أن بيانات الكود أو المنطوق غُيِّرت. <b>الورقة غير أصلية.</b></p>`);return}
- res.innerHTML=card(p,null,true);const r=navigator.onLine?await call({action:'verify',serial:p.serial}):null;res.innerHTML=card(p,r,true);res.scrollIntoView({behavior:'smooth',block:'start'})}
+ res.innerHTML=card(p,null,true);const r=navigator.onLine?await call({action:'verify',serial:p.serial}):null;await copies(r,p.serial);res.innerHTML=card(p,r,true);res.scrollIntoView({behavior:'smooth',block:'start'})}
 async function bySerial(){const v=($('#ser-in').value||'').trim().toUpperCase().replace(/\s/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
  if(!/^QZ\d{2}-\d{6}-\d(\/\d{1,2})?$/.test(v)){res.innerHTML=box('bad','الرقم المسلسل مكتوب بصيغة غير صحيحة','<p>صيغته تكون هكذا: <b dir="ltr">QZ26-000123-7</b></p>');return}
  res.innerHTML='<p>⏳ جارٍ البحث…</p>';const r=await call({action:'verify',serial:v});
  if(!r||!r.ok){res.innerHTML=box('warn','تعذّر التحقق الآن',`<p>${r&&r.code==='many'?'محاولات كثيرة من هذا الاتصال. حاول بعد قليل.':'لا يوجد اتصال بالإنترنت، أو السجل غير متاح الآن. حاول مرة أخرى.'}</p>`);return}
  if(!r.found){res.innerHTML=card({serial:v},r,false);return}
+ await copies(r,v);
  res.innerHTML=card({serial:r.seal.serial,ver:r.seal.ver,final_at:r.seal.final_at,judge:r.seal.judge,court:r.seal.court,text_h:r.seal.text_h},r,false)}
 let stream=null,raf=0;const cam=$('#cam'),vid=cam.querySelector('video');
 function stopCam(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cam.classList.remove('on')}
