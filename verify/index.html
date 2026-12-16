@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://gftztqlzbfnrjmypbkbn.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>التحقق من صحة حكم — خاتم قلم القاضي</title>
+<style>
+:root{--navy:#0b1f3a;--gold:#b8923a;--paper:#fbf8f1;--ink:#14223a;--mute:#5b6475;--ok:#17633f;--bad:#9b2335;--warn:#8a5a00}
+*{box-sizing:border-box}html{font-size:17px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,sans-serif;line-height:1.85}
+header{background:var(--navy);color:#f3e4b8;padding:22px 16px 26px;text-align:center;border-bottom:4px solid var(--gold)}
+header .seal{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:0 auto 10px;font-size:13px;line-height:1.35;font-weight:700}
+header h1{margin:0;font-size:1.45rem}header p{margin:6px auto 0;max-width:34rem;font-size:.95rem;color:#d9ccaa}
+main{max-width:40rem;margin:0 auto;padding:18px 14px 40px}
+.acts{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.acts button,.go{min-height:52px;border-radius:12px;border:1px solid var(--gold);background:var(--navy);color:#f3e4b8;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:6px 8px}
+.acts button:focus-visible,.go:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:520px){.acts{grid-template-columns:1fr}}
+#ser{display:none;margin-top:12px;gap:8px}#ser.on{display:flex}
+#ser input{flex:1;min-height:48px;border:1.5px solid #cdbf9f;border-radius:10px;padding:0 12px;font:inherit;font-size:1.05rem;direction:ltr;text-align:center;letter-spacing:.04em;background:#fff}
+#cam{display:none;margin-top:12px;position:relative;border-radius:14px;overflow:hidden;background:#000}#cam.on{display:block}
+#cam video{width:100%;display:block;max-height:60vh}#cam button{position:absolute;inset-inline-start:10px;top:10px;min-height:40px;border-radius:99px;border:0;background:rgba(11,31,58,.85);color:#fff;font:inherit;padding:0 14px;cursor:pointer}
+#cam .aim{position:absolute;inset:18% 22%;border:3px solid rgba(243,228,184,.9);border-radius:14px;pointer-events:none}
+.card{margin-top:14px;border-radius:14px;padding:14px 16px;background:#fff;border:2px solid var(--ok)}
+.card.bad{border-color:var(--bad)}.card.warn{border-color:var(--warn)}
+.card h2{margin:0 0 4px;font-size:1.2rem;color:var(--ok)}.card.bad h2{color:var(--bad)}.card.warn h2{color:var(--warn)}
+.card p{margin:4px 0}.mt{margin-top:6px;background:#f6f1e3;border-inline-start:4px solid var(--gold);border-radius:8px;padding:8px 12px;white-space:pre-wrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0}dt{color:var(--mute)}dd{margin:0;font-weight:700}
+.note{margin-top:18px;font-size:.9rem;color:var(--mute);border-top:1px solid #e4dccb;padding-top:12px}
+.note li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header><div class="seal">خاتم<br>قلم القاضي</div><h1>التحقق من صحة حكم</h1><p>خدمة متاحة للجميع دون تسجيل: صوِّر الكود المطبوع أسفل الحكم أو اكتب رقمه المسلسل، لتعرف الدائرة التي أصدرته وتاريخ اعتماده وهل هو سليم.</p></header>
+<main>
+<div class="acts"><button type="button" id="b-cam">📷 صوِّر الكود</button><button type="button" id="b-img">🖼 ارفع صورة الكود</button><button type="button" id="b-ser">🔢 اكتب الرقم المسلسل</button></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="ser"><input id="ser-in" inputmode="text" autocomplete="off" placeholder="QZ26-000123-7" aria-label="الرقم المسلسل"><button type="button" class="go" id="ser-go">تحقَّق</button></div>
+<div id="cam"><video playsinline muted></video><div class="aim"></div><button type="button" id="b-stop">✕ إغلاق الكاميرا</button></div>
+<div id="res" aria-live="polite"></div>
+<ul class="note">
+<li>تصوير الكود يُظهر منطوق الحكم الأصلي كما خُتم، فقارنه بالورقة التي بيدك. أما الرقم المسلسل وحده فيؤكد أن الحكم مسجَّل وأنه آخر نسخة.</li>
+<li>هذه الصفحة لا تحفظ شيئاً، ولا تُرسل صورة الورقة إلى أي جهة؛ القراءة تتم على جهازك، ويُرسل الرقم المسلسل فقط للتأكد من السجل.</li>
+<li>هذا تحقق تقني من ختم تطبيق «قلم القاضي»، ولا يُغني عن الصورة الرسمية المعتمدة من قلم كتاب المحكمة.</li>
+</ul>
+</main>
+<script src="jsQR.js"></script>
+<script src="v.js"></script>
+</body>
+</html>
