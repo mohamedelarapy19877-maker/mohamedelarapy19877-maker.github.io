@@ -24,7 +24,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-rad
 #dark{position:absolute;inset:0;background:#050506;opacity:0;transition:opacity 1s;pointer-events:none}
 #fall{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,7,.62) 0,rgba(5,5,7,0) 18%,rgba(5,5,7,0) 34%,rgba(5,5,7,.78) 62%,rgba(5,5,7,.96) 100%)}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.5s}
-#flash{position:absolute;inset:0;background:var(--gold2);opacity:0;pointer-events:none}
+#flash{position:absolute;inset:0;margin:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:var(--gold2);opacity:0;pointer-events:none}
 #flash.go{animation:fl .9s ease-out}@keyframes fl{0%{opacity:.55}100%{opacity:0}}
 #film.shake .lay{animation:sh .5s}@keyframes sh{0%,100%{transform:none}20%{transform:translate(-5px,3px)}45%{transform:translate(4px,-3px)}70%{transform:translate(-2px,2px)}}
 .lay{position:absolute;inset:0}
@@ -239,11 +239,19 @@ function endCard(c,others){const e=H('div','',`<h1>هل تفهمني؟</h1><h2>�
  const o=others[0];if(o){const b=H('button','go',o.next);b.onclick=()=>{e.remove();open1(o)};e.append(b)}
  const a=H('button','go','عيد القضية');a.onclick=()=>{e.remove();open1(c)};e.append(a);e.append(H('small','','القصة والأشخاص من الخيال، والأصوات من صنع الكمبيوتر.'));
  film.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')))}
+/* ---------- anonymous count: a random device number and "opened" / "finished case", nothing else. ?t=1 leaves a device out ---------- */
+const COUNT='https://gftztqlzbfnrjmypbkbn.supabase.co/rest/v1/legal_english_visits',CKEY='sb_publishable_kxlok8f7EF0nM0l_U85Zfw_8m6l_rwZ';
+function mark(ev){try{if(location.hostname!=='mohamedelarapy19877-maker.github.io')return;const q=new URLSearchParams(location.search).get('t'),L=localStorage,P='hal_tafhamny_';
+ const post=(d,ok)=>fetch(COUNT,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{apikey:CKEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({device:d,event:ev})}).then(r=>{(r.ok||r.status===409)&&ok&&ok()}).catch(()=>{});
+ if(q==='2')return void post('00000000-0000-4000-8000-000000000001');
+ if(q==='1')L.setItem(P+'skip','1');if(L.getItem(P+'skip')||navigator.webdriver||/bot|crawl|spider|headless/i.test(navigator.userAgent)||L.getItem(P+ev))return;
+ let d=L.getItem(P+'id');if(!d){const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;d=[...b].map(x=>x.toString(16).padStart(2,'0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-');L.setItem(P+'id',d)}
+ post(d,()=>{try{L.setItem(P+ev,'1')}catch(e){}})}catch(e){}}
 /* ---------- start ---------- */
 let CASES=[];
 async function open1(c){LEARNT.clear();X.clear();$('#top').classList.remove('on');V.rain(!!c.rain);V.bg(c.cover);dark.style.opacity=0;if(A.ctx)A.bed(c.bed0[0],c.bed0[1]);await S.clear();
- await c.intro();A.on();A.fx('hit',.8);await c.run();await S.clear();X.clear();endCard(c,CASES.filter(x=>x!==c))}
-function boot(cs){CASES=cs;if(cs.length===1)return open1(cs[0]);
+ await c.intro();A.on();A.fx('hit',.8);await c.run();mark('open');mark('case'+(CASES.indexOf(c)+1));await S.clear();X.clear();endCard(c,CASES.filter(x=>x!==c))}
+function boot(cs){CASES=cs;mark('open');if(cs.length===1)return open1(cs[0]);
  const h=H('div');h.id='home';cs.forEach(c=>{const b=H('button','',`<span class="p" style="background-image:url(${IMG[c.cover]});background-position:${c.homePos||'center'}"></span><span class="x"><b>${c.title}</b><em>${c.tag}</em></span>`);b.onclick=()=>{A.on();A.fx('hit',.8);h.classList.add('bye');setTimeout(()=>h.remove(),900);open1(c)};h.append(b)});
  const t=H('div','mid','<b>القضيتين قدامك</b><span>تبدأ بأنهي؟</span>');h.insertBefore(t,h.children[1]);film.append(h)}
 
